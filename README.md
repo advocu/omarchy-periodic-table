@@ -46,9 +46,10 @@ omarchy-shell shell hide io.github.advocu.periodic-table
 
 Some values are not known, mostly for the heaviest elements. The plugin never fills those in.
 
-- In the card and in More Details, a missing value reads **no data**.
+- In the card under the grid, a missing value reads **no data**.
+- In More Details, unmeasured fields are omitted. When any are left out, the footer reads **Unmeasured properties omitted · Sources: IUPAC 2024 · PubChem · NIST**.
 - With the temperature presets on, the state reads **Unknown (no melting/boiling data)** in amber when the data can't decide it.
-- In the colour modes, elements without a value are grey, and the mode label says so. They are left out of the colour scale.
+- In the Electronegativity and Van der Waals Radius colour modes, elements without a value are grey, the mode label says **grey = no data**, and those elements are left out of the colour scale.
 
 Masses in square brackets, such as `[295]`, are mass numbers for elements with no standard atomic weight. Electron configurations marked `(predicted)` or `(calculated)` are shown as the source gives them.
 
