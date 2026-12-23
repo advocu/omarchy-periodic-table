@@ -12,11 +12,14 @@ Panel {
     property var anchorItem: null
     property var hostWidget: null
 
-    // Theme colours: text matches the header (bar foreground), surfaces use the
+    // Theme colours: text uses the popup text colour (the panel sits on the popup
+    // background; the bar foreground can follow a transparent bar instead), surfaces use the
     // shell's own state fills, so cards keep their contrast on light themes.
     // Family/heatmap colours stay fixed because they encode data.
-    readonly property color textColor: root.barForeground
-    readonly property color mutedText: Commons.Color.muted
+    readonly property color textColor: Commons.Color.popups.text
+    // Secondary text is the popup text dimmed, not the theme's muted colour:
+    // some themes set muted to a dark shade that disappears on the panel.
+    readonly property color mutedText: Qt.rgba(root.textColor.r, root.textColor.g, root.textColor.b, 0.65)
     readonly property color accentColor: Commons.Color.accent
     readonly property color warnColor: Commons.Color.warning
 
@@ -245,7 +248,7 @@ Panel {
 
                     Text {
                         text: "⚛ Periodic Table of the Elements"
-                        color: root.barForeground
+                        color: root.textColor
                         font.family: root.bar ? root.bar.fontFamily : Style.font.family
                         font.pixelSize: Style.font.subtitle
                         font.bold: true
@@ -268,7 +271,7 @@ Panel {
                                    root.heatmapMode === 2 ? "Color: Electronegativity (V)" :
                                                             "Color: Van der Waals Radius (V)")
                                   + (root.heatmapMode === 2 || root.heatmapMode === 3 ? " · grey = no data" : "")
-                            color: root.barForeground
+                            color: root.textColor
                             font.family: root.bar ? root.bar.fontFamily : Style.font.family
                             font.pixelSize: 11
                         }
@@ -292,7 +295,7 @@ Panel {
                             id: tempToggleText
                             anchors.centerIn: parent
                             text: "Phase Temp: " + root.tempKelvin + " K · " + (root.tempKelvin - 273) + " °C (T)"
-                            color: root.barForeground
+                            color: root.textColor
                             font.family: root.bar ? root.bar.fontFamily : Style.font.family
                             font.pixelSize: 11
                         }
@@ -313,7 +316,7 @@ Panel {
 
                     Text {
                         text: "Temperature Presets:"
-                        color: root.barForeground
+                        color: root.textColor
                         font.family: root.bar ? root.bar.fontFamily : Style.font.family
                         font.pixelSize: 11
                     }
@@ -340,7 +343,7 @@ Panel {
                                 id: presetLbl
                                 anchors.centerIn: parent
                                 text: modelData.label
-                                color: root.barForeground
+                                color: root.textColor
                                 font.family: root.bar ? root.bar.fontFamily : Style.font.family
                                 font.pixelSize: 11
                             }
@@ -369,7 +372,7 @@ Panel {
                             id: allCatTxt
                             anchors.centerIn: parent
                             text: "All (118)"
-                            color: root.barForeground
+                            color: root.textColor
                             font.family: root.bar ? root.bar.fontFamily : Style.font.family
                             font.pixelSize: 10
                             font.bold: root.activeCategoryFilter === ""
@@ -400,7 +403,7 @@ Panel {
                                 id: catChipTxt
                                 anchors.centerIn: parent
                                 text: meta.label
-                                color: root.barForeground
+                                color: root.textColor
                                 font.family: root.bar ? root.bar.fontFamily : Style.font.family
                                 font.pixelSize: 10
                                 font.bold: root.activeCategoryFilter === modelData
